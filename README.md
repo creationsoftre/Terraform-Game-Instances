@@ -133,26 +133,5 @@ user_data     = file("userdata/docker-host.sh")
 
 > Adjust the Security Group section in `main.tf` to tailor ports per game. Keep ingress least‑privilege in prod.
 
----
-
-## Ops notes & guardrails
-
-- **Idempotent IaC:** Terraform tracks drift and lets you review changes via `plan` before apply.
-- **Least privilege:** Use an IAM role/user with EC2‑only rights for this workspace; store state in S3+Dynamo for teams.
-- **Imaging strategy:** Prefer a **hardened AMI** or bootstrap scripts in `user_data` for repeatable installs.
-- **Tagging:** Consistent tags drive cost allocation and clean inventories.
-- **Backups:** For stateful games, attach EBS or externalize world data to S3/EFS; snapshot on schedule.
-
----
-
-## What I’d improve next
-
-- **Modules per game:** Extract `fivem`, `minecraft`, `valheim` into child modules with port maps & canned user_data.
-- **Packer + AMI:** Bake golden images to cut bootstrap time and reduce config drift.
-- **ASG/Spot:** Add Auto Scaling Group w/ mixed On‑Demand + Spot for cost efficiency (for multi‑node games).
-- **DNS & SSL:** Optional Route 53 records and ALB/NLB where appropriate.
-- **CI:** GitHub Actions pipeline to run `terraform fmt/validate/plan` on PRs.
-
----
 
 *Generated on 2025-09-17 04:23 UTC.*
